@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Research Hub — BAME</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0f0f0f;--surface:#1a1a1a;--surface2:#222;--surface3:#2a2a2a;
+  --border:#2e2e2e;--border2:#3a3a3a;
+  --text:#f0ede8;--muted:#888;--hint:#555;
+  --accent:#c8f066;--accent2:#a8d44f;--accent-dim:rgba(200,240,102,.12);
+  --red:#ff6b6b;--blue:#6bb5ff;--amber:#ffc96b;--teal:#6bffcc;
+  --radius:10px;--radius-lg:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;}
+
+/* NAV */
+nav{display:flex;align-items:center;padding:0 28px;height:56px;border-bottom:1px solid var(--border);background:var(--surface);gap:4px;position:sticky;top:0;z-index:99;}
+.logo{font-size:13px;font-weight:600;color:var(--accent);margin-right:20px;letter-spacing:.5px;font-family:'DM Mono',monospace;white-space:nowrap;}
+.tab{padding:7px 16px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;transition:.15s;display:flex;align-items:center;gap:7px;}
+.tab:hover{color:var(--text);background:var(--surface2);}
+.tab.on{color:var(--accent);background:var(--accent-dim);}
+.tab i{font-size:15px;}
+
+/* PAGES */
+.page{display:none;padding:28px;max-width:860px;margin:0 auto;}
+.page.on{display:block;}
+
+/* SECTION HEAD */
+.sh{margin-bottom:22px;}
+.sh h2{font-size:20px;font-weight:600;margin-bottom:4px;}
+.sh p{font-size:13px;color:var(--muted);}
+
+/* ARTICLES */
+.search-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.search-row input{flex:1;min-width:160px;padding:9px 13px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.search-row input:focus{border-color:var(--accent);}
+.search-row select{padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;}
+
+.art-grid{display:grid;gap:10px;}
+.art-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;transition:.15s;}
+.art-card:hover{border-color:var(--border2);}
+.art-card h4{font-size:13px;font-weight:500;margin-bottom:4px;line-height:1.4;}
+.art-card .meta{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.art-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500;}
+.chip-teal{background:rgba(107,255,204,.12);color:var(--teal);}
+.chip-blue{background:rgba(107,181,255,.12);color:var(--blue);}
+.chip-amber{background:rgba(255,201,107,.12);color:var(--amber);}
+.chip-red{background:rgba(255,107,107,.12);color:var(--red);}
+.dl-btn{margin-left:auto;display:flex;align-items:center;gap:5px;padding:6px 13px;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(200,240,102,.25);border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;text-decoration:none;transition:.15s;}
+.dl-btn:hover{background:rgba(200,240,102,.2);}
+.dl-btn i{font-size:14px;}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--hint);font-size:15px;padding:4px;transition:.15s;}
+.icon-btn:hover{color:var(--red);}
+
+.add-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-top:16px;}
+.add-box h4{font-size:13px;font-weight:500;margin-bottom:14px;color:var(--muted);}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.fg label{font-size:11px;color:var(--hint);font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg select,.fg textarea{padding:8px 11px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-acc{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;background:var(--accent);color:#0f0f0f;transition:.15s;display:inline-flex;align-items:center;gap:6px;}
+.btn-acc:hover{background:var(--accent2);}
+
+/* AGENDA */
+.agenda-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:620px){.agenda-layout{grid-template-columns:1fr;}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;}
+.panel h3{font-size:11px;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;}
+.event-item{display:flex;gap:10px;padding:10px 12px;border-radius:9px;margin-bottom:7px;border:1px solid var(--border);align-items:flex-start;background:var(--surface2);}
+.ev-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.ev-info{flex:1;}
+.ev-info h5{font-size:13px;font-weight:500;margin-bottom:1px;}
+.ev-info p{font-size:11px;color:var(--muted);}
+.ev-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;flex-shrink:0;white-space:nowrap;}
+.dead{background:rgba(255,107,107,.12);color:var(--red);}
+.meet{background:rgba(107,181,255,.12);color:var(--blue);}
+.mile{background:rgba(200,240,102,.12);color:var(--accent);}
+
+/* DOCS */
+.doc-list{display:grid;gap:8px;}
+.doc-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;transition:.15s;}
+.doc-card:hover{border-color:var(--border2);}
+.doc-ico{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.doc-body{flex:1;}
+.doc-body h4{font-size:13px;font-weight:500;}
+.doc-body p{font-size:11px;color:var(--muted);}
+.open-btn{padding:6px 13px;font-size:12px;border-radius:7px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:.15s;}
+.open-btn:hover{color:var(--accent);border-color:var(--accent);}
+
+/* GOALS */
+.member-select{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+@media(max-width:500px){.member-select{grid-template-columns:repeat(2,1fr);}}
+.mem-btn{padding:14px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:center;transition:.15s;font-family:'DM Sans',sans-serif;}
+.mem-btn:hover{border-color:var(--border2);}
+.mem-btn.on{border-color:var(--accent);background:var(--accent-dim);}
+.mem-btn .av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 8px;}
+.mem-btn .mn{font-size:12px;font-weight:500;color:var(--text);}
+.mem-btn .mp{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.goal-dash{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;}
+.goal-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.goal-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.goal-title h3{font-size:16px;font-weight:600;margin-bottom:3px;}
+.name-edit{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;transition:.15s;}
+.name-edit:hover{color:var(--accent);}
+.prog-wrap{height:5px;background:var(--border);border-radius:10px;margin-bottom:16px;}
+.prog-bar{height:5px;border-radius:10px;background:var(--accent);transition:width .4s;}
+.goals-list{display:grid;gap:7px;margin-bottom:14px;}
+.goal-item{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);}
+.goal-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;font-size:11px;font-weight:700;color:#0f0f0f;}
+.goal-check.done{background:var(--accent);border-color:var(--accent);}
+.goal-text{flex:1;}
+.goal-text h5{font-size:13px;font-weight:500;margin-bottom:1px;}
+.goal-text p{font-size:11px;color:var(--muted);}
+.add-goal-row{display:flex;gap:8px;flex-wrap:wrap;}
+.add-goal-row input[type=text]{flex:1;min-width:140px;padding:8px 11px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.add-goal-row input[type=text]:focus{border-color:var(--accent);}
+.add-goal-row input[type=date]{width:138px;padding:8px 11px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.add-goal-row input[type=date]:focus{border-color:var(--accent);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface3);border:1px solid var(--accent);border-radius:10px;padding:11px 18px;font-size:13px;color:var(--accent);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999;font-family:'DM Sans',sans-serif;}
+.toast.show{opacity:1;}
+
+/* EMPTY STATE */
+.empty{color:var(--hint);font-size:13px;padding:10px 0;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">RESEARCH HUB</span>
+  <button class="tab on" onclick="go('arts')"><i class="ti ti-file-download"></i> Articles</button>
+  <button class="tab" onclick="go('agenda')"><i class="ti ti-calendar"></i> Agenda</button>
+  <button class="tab" onclick="go('docs')"><i class="ti ti-folder"></i> Docs</button>
+  <button class="tab" onclick="go('goals')"><i class="ti ti-target"></i> My Goals</button>
+</nav>
+
+<!-- ── ARTICLES ── -->
+<div class="page on" id="pg-arts">
+  <div class="sh">
+    <h2>Research Articles</h2>
+    <p>Add articles with download links — everyone on the team can access them directly.</p>
+  </div>
+  <div class="search-row">
+    <input id="artSearch" placeholder="Search articles..." oninput="renderArts()"/>
+    <select id="artFilter" onchange="renderArts()">
+      <option value="">All topics</option>
+      <option>Mental Health</option>
+      <option>Intervention</option>
+      <option>Policy</option>
+      <option>Epidemiology</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="art-grid" id="artGrid"></div>
+  <div class="add-box">
+    <h4>+ Add article</h4>
+    <div class="row2">
+      <div class="fg"><label>Title</label><input id="nTitle" placeholder="Article title"/></div>
+      <div class="fg"><label>Authors & Year</label><input id="nAuth" placeholder="Smith et al. (2023)"/></div>
+      <div class="fg"><label>Journal</label><input id="nJournal" placeholder="JAMA, Lancet..."/></div>
+      <div class="fg"><label>Topic</label>
+        <select id="nTag">
+          <option>Mental Health</option><option>Intervention</option>
+          <option>Policy</option><option>Epidemiology</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:14px;">
+      <label>Download / DOI URL</label>
+      <input id="nUrl" placeholder="https://..."/>
+    </div>
+    <button class="btn-acc" onclick="addArt()"><i class="ti ti-plus"></i> Add Article</button>
+  </div>
+</div>
+
+<!-- ── AGENDA ── -->
+<div class="page" id="pg-agenda">
+  <div class="sh">
+    <h2>Shared Agenda</h2>
+    <p>Deadlines, meetings, and milestones for the whole team.</p>
+  </div>
+  <div class="agenda-layout">
+    <div class="panel">
+      <h3>Upcoming events</h3>
+      <div id="evList"></div>
+    </div>
+    <div class="panel">
+      <h3>Add event</h3>
+      <div class="fg"><label>Title</label><input id="evTitle" placeholder="e.g. Submit abstract"/></div>
+      <div class="fg"><label>Date & Time</label><input id="evDate" type="datetime-local"/></div>
+      <div class="fg"><label>Type</label>
+        <select id="evType">
+          <option value="dead">Deadline</option>
+          <option value="meet">Meeting</option>
+          <option value="mile">Milestone</option>
+        </select>
+      </div>
+      <div class="fg" style="margin-bottom:14px;">
+        <label>Note (optional)</label>
+        <input id="evNote" placeholder="Extra info..."/>
+      </div>
+      <button class="btn-acc" onclick="addEv()"><i class="ti ti-plus"></i> Add to Agenda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DOCS ── -->
+<div class="page" id="pg-docs">
+  <div class="sh">
+    <h2>Research Documents</h2>
+    <p>Drafts, datasets, slides — all the files that make up your research.</p>
+  </div>
+  <div class="doc-list" id="docList"></div>
+  <div class="add-box" style="margin-top:16px;">
+    <h4>+ Add document</h4>
+    <div class="row2">
+      <div class="fg"><label>Name</label><input id="dName" placeholder="Research draft v2"/></div>
+      <div class="fg"><label>Type</label>
+        <select id="dType">
+          <option>Google Doc</option><option>Google Slides</option>
+          <option>Google Sheet</option><option>PDF</option>
+          <option>Dataset</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:14px;">
+      <label>Link / URL</label>
+      <input id="dUrl" placeholder="https://docs.google.com/..."/>
+    </div>
+    <button class="btn-acc" onclick="addDoc()"><i class="ti ti-plus"></i> Add Document</button>
+  </div>
+</div>
+
+<!-- ── GOALS ── -->
+<div class="page" id="pg-goals">
+  <div class="sh">
+    <h2>Team Goals</h2>
+    <p>Each person has their own dashboard. Click your card to view and update your goals.</p>
+  </div>
+  <div class="member-select" id="memSel"></div>
+  <div class="goal-dash" id="goalDash" style="display:none;"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var COLORS = ['#c8f066','#6bffcc','#6bb5ff','#ffc96b','#ff9f6b','#d46bff'];
+
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+var arts = ls('rh_arts',[
+  {title:'Mental health disparities among low-income youth: a systematic review',auth:'Garcia et al. (2022)',journal:'JAMA Pediatrics',tag:'Mental Health',url:'https://jamanetwork.com'},
+  {title:'Community-based interventions for adolescent mental health in urban settings',auth:'Thompson et al. (2023)',journal:'Am J Community Psychology',tag:'Intervention',url:'https://pubmed.ncbi.nlm.nih.gov'},
+  {title:'Expanding Medicaid and youth mental health outcomes',auth:'Rodriguez (2020)',journal:'Health Affairs',tag:'Policy',url:'https://www.healthaffairs.org'},
+]);
+var events = ls('rh_events',[
+  {title:'Submit abstract',date:'2025-06-01T12:00',type:'dead',note:'To conference portal'},
+  {title:'Team meeting — methodology review',date:'2025-05-20T10:00',type:'meet',note:'Video call'},
+  {title:'Literature review complete',date:'2025-05-31T23:59',type:'mile',note:''},
+]);
+var docs = ls('rh_docs',[
+  {name:'Project Presentation (BAME)',type:'Google Slides',url:'https://docs.google.com/presentation/d/1tliNxQ2TOill0HPjBi8dk78zRxnxf6BH2PBgAaJjcZI/'},
+  {name:'Research Working Draft',type:'Google Doc',url:''},
+  {name:'Article Tracking Sheet',type:'Google Sheet',url:''},
+]);
+var members = ls('rh_members',['Member 1','Member 2','Member 3','Member 4','Member 5','Member 6']);
+var goals   = ls('rh_goals',[[],[],[],[],[],[]]);
+var activeMem = 0;
+
+/* ── NAV ── */
+function go(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.getElementById('pg-'+id).classList.add('on');
+  var map=['arts','agenda','docs','goals'];
+  document.querySelectorAll('.tab')[map.indexOf(id)].classList.add('on');
+}
+
+/* ── TOAST ── */
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2000);
+}
+
+/* ── ARTICLES ── */
+function tagColor(tag){
+  if(tag==='Mental Health') return 'chip-teal';
+  if(tag==='Intervention')  return 'chip-blue';
+  if(tag==='Policy')        return 'chip-red';
+  return 'chip-amber';
+}
+function renderArts(){
+  var q=(document.getElementById('artSearch').value||'').toLowerCase();
+  var f=document.getElementById('artFilter').value;
+  var list=arts.filter(function(a){
+    return (!q||(a.title+a.auth+a.journal).toLowerCase().includes(q))&&(!f||a.tag===f);
+  });
+  var el=document.getElementById('artGrid');
+  if(!list.length){el.innerHTML='<p class="empty">No articles found.</p>';return;}
+  el.innerHTML=list.map(function(a){
+    var idx=arts.indexOf(a);
+    return '<div class="art-card">'
+      +'<h4>'+esc(a.title)+'</h4>'
+      +'<div class="meta">'+esc(a.auth)+(a.journal?' &middot; '+esc(a.journal):'')+'</div>'
+      +'<div class="art-actions">'
+      +'<span class="chip '+tagColor(a.tag)+'">'+esc(a.tag)+'</span>'
+      +(a.url?'<a class="dl-btn" href="'+esc(a.url)+'" target="_blank" rel="noopener"><i class="ti ti-download"></i> Download / Open</a>':'<span style="font-size:11px;color:var(--hint);margin-left:auto;">No link</span>')
+      +'<button class="icon-btn" onclick="delArt('+idx+')" title="Remove"><i class="ti ti-trash"></i></button>'
+      +'</div></div>';
+  }).join('');
+}
+function addArt(){
+  var t=document.getElementById('nTitle').value.trim();
+  if(!t){alert('Title is required.');return;}
+  arts.push({title:t,auth:document.getElementById('nAuth').value.trim(),journal:document.getElementById('nJournal').value.trim(),tag:document.getElementById('nTag').value,url:document.getElementById('nUrl').value.trim()});
+  save('rh_arts',arts); renderArts();
+  ['nTitle','nAuth','nJournal','nUrl'].forEach(function(id){document.getElementById(id).value='';});
+  toast('Article added ✓');
+}
+function delArt(i){if(!confirm('Remove this article?'))return;arts.splice(i,1);save('rh_arts',arts);renderArts();}
+
+/* ── AGENDA ── */
+function typeLabel(t){return{dead:'Deadline',meet:'Meeting',mile:'Milestone'}[t]||t;}
+function renderEvs(){
+  var el=document.getElementById('evList');
+  var sorted=[].concat(events).sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+  if(!sorted.length){el.innerHTML='<p class="empty">No events yet.</p>';return;}
+  var dotColor={dead:'var(--red)',meet:'var(--blue)',mile:'var(--accent)'};
+  el.innerHTML=sorted.map(function(e){
+    var idx=events.indexOf(e);
+    var d=new Date(e.date);
+    var ds=d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})+' '+d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});
+    return '<div class="event-item">'
+      +'<div class="ev-dot" style="background:'+dotColor[e.type]+';"></div>'
+      +'<div class="ev-info"><h5>'+esc(e.title)+'</h5><p>'+ds+(e.note?' &middot; '+esc(e.note):'')+'</p></div>'
+      +'<span class="ev-tag '+e.type+'">'+typeLabel(e.type)+'</span>'
+      +'<button class="icon-btn" onclick="delEv('+idx+')" style="margin-left:4px;"><i class="ti ti-x"></i></button>'
+      +'</div>';
+  }).join('');
+}
+function addEv(){
+  var t=document.getElementById('evTitle').value.trim();
+  var d=document.getElementById('evDate').value;
+  if(!t||!d){alert('Title and date are required.');return;}
+  events.push({title:t,date:d,type:document.getElementById('evType').value,note:document.getElementById('evNote').value.trim()});
+  save('rh_events',events); renderEvs();
+  document.getElementById('evTitle').value='';
+  document.getElementById('evDate').value='';
+  document.getElementById('evNote').value='';
+  toast('Event added ✓');
+}
+function delEv(i){events.splice(i,1);save('rh_events',events);renderEvs();}
+
+/* ── DOCS ── */
+var docIcons={'Google Doc':'ti-file-text','Google Slides':'ti-presentation','Google Sheet':'ti-table','PDF':'ti-file-type-pdf','Dataset':'ti-database','Other':'ti-file'};
+var docBg={'Google Doc':'rgba(107,255,204,.12)','Google Slides':'rgba(200,240,102,.12)','Google Sheet':'rgba(107,181,255,.12)','PDF':'rgba(255,107,107,.12)','Dataset':'rgba(255,201,107,.12)','Other':'rgba(200,240,102,.08)'};
+var docClr={'Google Doc':'#6bffcc','Google Slides':'#c8f066','Google Sheet':'#6bb5ff','PDF':'#ff6b6b','Dataset':'#ffc96b','Other':'#c8f066'};
+function renderDocs(){
+  var el=document.getElementById('docList');
+  if(!docs.length){el.innerHTML='<p class="empty">No documents yet.</p>';return;}
+  el.innerHTML=docs.map(function(d,i){
+    var ic=docIcons[d.type]||'ti-file';
+    return '<div class="doc-card">'
+      +'<div class="doc-ico" style="background:'+docBg[d.type]+';color:'+docClr[d.type]+';"><i class="ti '+ic+'"></i></div>'
+      +'<div class="doc-body"><h4>'+esc(d.name)+'</h4><p>'+esc(d.type)+'</p></div>'
+      +(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener" class="open-btn"><i class="ti ti-external-link"></i> Open</a>':'<span style="font-size:11px;color:var(--hint);">No link</span>')
+      +'<button class="icon-btn" onclick="delDoc('+i+')" style="margin-left:6px;"><i class="ti ti-trash"></i></button>'
+      +'</div>';
+  }).join('');
+}
+function addDoc(){
+  var n=document.getElementById('dName').value.trim();
+  if(!n){alert('Name is required.');return;}
+  docs.push({name:n,type:document.getElementById('dType').value,url:document.getElementById('dUrl').value.trim()});
+  save('rh_docs',docs); renderDocs();
+  document.getElementById('dName').value='';
+  document.getElementById('dUrl').value='';
+  toast('Document added ✓');
+}
+function delDoc(i){if(!confirm('Remove this document?'))return;docs.splice(i,1);save('rh_docs',docs);renderDocs();}
+
+/* ── GOALS ── */
+function initials(name){return(name||'?').split(' ').map(function(w){return w[0]||'';}).join('').toUpperCase().slice(0,2)||'??';}
+function renderMemSel(){
+  var el=document.getElementById('memSel');
+  el.innerHTML=members.map(function(m,i){
+    var gs=goals[i]||[];
+    var done=gs.filter(function(g){return g.done;}).length;
+    return '<div class="mem-btn'+(activeMem===i?' on':'')+'" onclick="selMem('+i+')">'
+      +'<div class="av" style="background:'+COLORS[i]+';color:#0f0f0f;">'+initials(m)+'</div>'
+      +'<div class="mn">'+esc(m)+'</div>'
+      +'<div class="mp">'+done+'/'+gs.length+' goals</div>'
+      +'</div>';
+  }).join('');
+}
+function renderGoalDash(){
+  var el=document.getElementById('goalDash');
+  var i=activeMem;
+  var gs=goals[i]||[];
+  var done=gs.filter(function(g){return g.done;}).length;
+  var pct=gs.length?Math.round(done/gs.length*100):0;
+  el.style.display='block';
+  el.innerHTML=
+    '<div class="goal-header">'
+    +'<div class="goal-av" style="background:'+COLORS[i]+';color:#0f0f0f;">'+initials(members[i])+'</div>'
+    +'<div class="goal-title"><h3>'+esc(members[i])+'</h3>'
+    +'<div class="name-edit" onclick="renameMem('+i+')"><i class="ti ti-pencil" style="font-size:12px;"></i> Change name</div></div>'
+    +'<div style="margin-left:auto;text-align:right;">'
+    +'<div style="font-size:24px;font-weight:600;color:var(--accent);">'+pct+'%</div>'
+    +'<div style="font-size:11px;color:var(--muted);">'+done+' of '+gs.length+' done</div>'
+    +'</div></div>'
+    +'<div class="prog-wrap"><div class="prog-bar" style="width:'+pct+'%;"></div></div>'
+    +'<div class="goals-list">'
+    +(gs.length ? gs.map(function(g,gi){
+      return '<div class="goal-item">'
+        +'<div class="goal-check'+(g.done?' done':'')+'" onclick="toggleGoal('+gi+')">'+(g.done?'✓':'')+'</div>'
+        +'<div class="goal-text"><h5 style="'+(g.done?'text-decoration:line-through;color:var(--muted);':'')+'">'
+        +esc(g.text)+'</h5>'+(g.due?'<p>Due: '+esc(g.due)+'</p>':'')+'</div>'
+        +'<button class="icon-btn" onclick="delGoal('+gi+')"><i class="ti ti-x"></i></button>'
+        +'</div>';
+    }).join('') : '<p class="empty">No goals yet — add one below!</p>')
+    +'</div>'
+    +'<div class="add-goal-row">'
+    +'<input type="text" id="gText" placeholder="Add a goal or task..." onkeydown="if(event.key===\'Enter\')addGoal()"/>'
+    +'<input type="date" id="gDue"/>'
+    +'<button class="btn-acc" onclick="addGoal()"><i class="ti ti-plus"></i> Add</button>'
+    +'</div>';
+}
+function selMem(i){activeMem=i;renderMemSel();renderGoalDash();}
+function renameMem(i){
+  var n=prompt('Name for member '+(i+1)+':',members[i]);
+  if(n&&n.trim()){members[i]=n.trim();save('rh_members',members);renderMemSel();renderGoalDash();}
+}
+function addGoal(){
+  var t=(document.getElementById('gText')||{}).value;
+  if(!t||!t.trim())return;
+  var due=(document.getElementById('gDue')||{}).value||'';
+  if(!goals[activeMem])goals[activeMem]=[];
+  goals[activeMem].push({text:t.trim(),done:false,due:due});
+  save('rh_goals',goals);renderMemSel();renderGoalDash();
+  toast('Goal added ✓');
+}
+function toggleGoal(gi){goals[activeMem][gi].done=!goals[activeMem][gi].done;save('rh_goals',goals);renderMemSel();renderGoalDash();}
+function delGoal(gi){goals[activeMem].splice(gi,1);save('rh_goals',goals);renderMemSel();renderGoalDash();}
+
+/* ── UTILS ── */
+function esc(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── INIT ── */
+renderArts();
+renderEvs();
+renderDocs();
+renderMemSel();
+selMem(0);
+</script>
+</body>
+</html>
